@@ -2,7 +2,7 @@
 
 This project was created from the "empty" project template.
 
-The settings in ["game.project"](defold://open?path=/game.project) are all the default. A bootstrap empty ["main.collection"](defold://open?path=/main/main.collection) is included.
+The bootstrap ["main.collection"](defold://open?path=/main/main.collection) loads and enables ["gameplay.collection"](defold://open?path=/screens/gameplay/gameplay.collection) through a collection proxy.
 
 Check out [the documentation pages](https://defold.com/learn) for examples, tutorials, manuals and API docs.
 

@@ -1,2 +1,14 @@
 name: "main"
 scale_along_z: 0
+embedded_instances {
+  id: "loader"
+  data: "components {\n"
+  "  id: \"script\"\n"
+  "  component: \"/main/main.script\"\n"
+  "}\n"
+  "components {\n"
+  "  id: \"gameplay\"\n"
+  "  component: \"/main/gameplay.collectionproxy\"\n"
+  "}\n"
+  ""
+}
