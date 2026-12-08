@@ -23,8 +23,7 @@ embedded_instances {
   "  shapes {\\n"
   "    shape_type: TYPE_BOX\\n"
   "    position {\\n"
-  "      x: -0.1\\n"
-  "      y: 0.15\\n"
+  "      y: -2.0\\n"
   "    }\\n"
   "    rotation {\\n"
   "    }\\n"
@@ -32,18 +31,13 @@ embedded_instances {
   "    count: 3\\n"
   "    id: \\\"r0\\\"\\n"
   "  }\\n"
+  "  data: 15.0\\n"
   "  data: 1.5\\n"
-  "  data: 0.15\\n"
   "  data: 10.0\\n"
   "}\\n"
   "\"\n"
   "}\n"
   ""
-  scale3 {
-    x: 10.0
-    y: 10.0
-    z: 10.0
-  }
 }
 embedded_instances {
   id: "wheels-front"
@@ -75,19 +69,15 @@ embedded_instances {
   "    count: 1\\n"
   "    id: \\\"c0\\\"\\n"
   "  }\\n"
-  "  data: 0.3\\n"
+  "  data: 3.0\\n"
   "}\\n"
   "\"\n"
   "}\n"
   ""
   position {
-    x: 8.25
+    x: 9.25
+    y: -3.0
     z: 5.0
-  }
-  scale3 {
-    x: 10.0
-    y: 10.0
-    z: 10.0
   }
 }
 embedded_instances {
@@ -120,19 +110,15 @@ embedded_instances {
   "    count: 1\\n"
   "    id: \\\"c0\\\"\\n"
   "  }\\n"
-  "  data: 0.3\\n"
+  "  data: 3.0\\n"
   "}\\n"
   "\"\n"
   "}\n"
   ""
   position {
-    x: -7.75
+    x: -6.5
+    y: -3.0
     z: 5.0
-  }
-  scale3 {
-    x: 10.0
-    y: 10.0
-    z: 10.0
   }
 }
 embedded_instances {
@@ -155,17 +141,13 @@ embedded_instances {
   "}\n"
   ""
   position {
-    x: 8.25
+    x: 9.25
+    y: -3.0
     z: -6.0
   }
   rotation {
     y: -1.0
     w: 6.123234E-17
-  }
-  scale3 {
-    x: 10.0
-    y: 10.0
-    z: 10.0
   }
 }
 embedded_instances {
@@ -173,47 +155,22 @@ embedded_instances {
   data: "components {\n"
   "  id: \"wheel\"\n"
   "  component: \"/assets/models/wheel.model\"\n"
+  "  position {\n"
+  "    z: 1.0\n"
+  "  }\n"
   "  rotation {\n"
   "    y: -0.70710677\n"
   "    w: 0.70710677\n"
   "  }\n"
   "}\n"
-  "embedded_components {\n"
-  "  id: \"collisionobject\"\n"
-  "  type: \"collisionobject\"\n"
-  "  data: \"type: COLLISION_OBJECT_TYPE_DYNAMIC\\n"
-  "mass: 1.0\\n"
-  "friction: 0.1\\n"
-  "restitution: 0.5\\n"
-  "group: \\\"wheel\\\"\\n"
-  "mask: \\\"default\\\"\\n"
-  "embedded_collision_shape {\\n"
-  "  shapes {\\n"
-  "    shape_type: TYPE_SPHERE\\n"
-  "    position {\\n"
-  "    }\\n"
-  "    rotation {\\n"
-  "    }\\n"
-  "    index: 0\\n"
-  "    count: 1\\n"
-  "    id: \\\"c0\\\"\\n"
-  "  }\\n"
-  "  data: 0.3\\n"
-  "}\\n"
-  "\"\n"
-  "}\n"
   ""
   position {
-    x: -7.75
+    x: -6.5
+    y: -3.0
     z: -5.0
   }
   rotation {
     y: -1.0
     w: 6.123234E-17
-  }
-  scale3 {
-    x: 10.0
-    y: 10.0
-    z: 10.0
   }
 }

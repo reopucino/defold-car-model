@@ -1,31 +1,11 @@
 mesh: "/assets/models/car2.glb"
 name: "car"
 materials {
-  name: "_defaultMat(Clone)"
-  material: "/assets/models/car2.glb/materials/_defaultMat(Clone)_0.material"
-}
-materials {
-  name: "dark(Clone)"
-  material: "/assets/models/car2.glb/materials/dark(Clone)_0.material"
-}
-materials {
-  name: "glass(Clone)"
-  material: "/assets/models/car2.glb/materials/glass(Clone)_0.material"
-}
-materials {
-  name: "lightRed(Clone)"
-  material: "/assets/models/car2.glb/materials/lightRed(Clone)_0.material"
-}
-materials {
-  name: "metal(Clone)"
-  material: "/assets/models/car2.glb/materials/metal(Clone)_0.material"
-}
-materials {
-  name: "metalGreen(Clone)"
-  material: "/assets/models/car2.glb/materials/metalGreen(Clone)_0.material"
-}
-materials {
-  name: "metalLight(Clone)"
-  material: "/assets/models/car2.glb/materials/metalLight(Clone)_0.material"
+  name: "car2"
+  material: "/assets/materials/unlit_model.material"
+  textures {
+    sampler: "tex0"
+    texture: "/assets/models/car2.glb/images/car2_0.png"
+  }
 }
 create_go_bones: false
