@@ -1,21 +1,11 @@
-local MOTOR_SPEED = 10
-local MOTOR_TORQUE = 150
+local MIN_MOTOR_SPEED = 10
+local MAX_MOTOR_SPEED = 35 -- Batasi kecepatan maksimal agar tidak berputar liar
+local MOTOR_TORQUE = 60    -- Sesuaikan dengan Mass chasis (misal chasis mass = 10)
+local ACCELERATION = 40
 
-local SUSPENSION_FREQUENCY = 3.8
-local SUSPENSION_DAMPING = 0.3
+local SUSPENSION_FREQUENCY = 4.5
+local SUSPENSION_DAMPING = 0.5
 local SUSPENSION_AXIS = vmath.vector3(0, 1, 0)
-
-local ACCELERATION = 30
-
--- set_joint_properties resets omitted fields to defaults, so the suspension values are always included
-local properties_join = {
-	enable_motor = false,
-	motor_speed = MOTOR_SPEED,
-	max_motor_torque = MOTOR_TORQUE,
-	local_axis_a = SUSPENSION_AXIS,
-	frequency = SUSPENSION_FREQUENCY,
-	damping = SUSPENSION_DAMPING
-}
 
 local function connect_wheel(wheel, joint_id)
 	go.update_world_transform("chasis")
@@ -27,7 +17,9 @@ local function connect_wheel(wheel, joint_id)
 		wheel .. "#collisionobject", vmath.vector3(), {
 			local_axis_a = SUSPENSION_AXIS,
 			frequency = SUSPENSION_FREQUENCY,
-			damping = SUSPENSION_DAMPING
+			damping = SUSPENSION_DAMPING,
+			max_motor_torque = MOTOR_TORQUE,
+			enable_motor = false
 		})
 end
 
@@ -41,32 +33,47 @@ function init(self)
 	connect_wheel("wheels-front", "front_wheel")
 	connect_wheel("wheels-back", "rear_wheel")
 
-	-- Apply the physics wheel's rotation change in world space on top of the visual wheel's own initial orientation
 	for _, pair in ipairs(visual_wheels) do
 		pair.rotation_delta_base = vmath.conj(go.get_rotation(pair.source))
 		pair.initial_rotation = go.get_rotation(pair.target)
 	end
 
-	self.wheel_controls = {
-		[hash("maju")] = { joint_id = "front_wheel", direction = -1, pressed = false, speed = MOTOR_SPEED },
-		[hash("mundur")] = { joint_id = "rear_wheel", direction = 1, pressed = false, speed = MOTOR_SPEED },
+	self.input_state = {
+		maju = false,
+		mundur = false
 	}
+	self.current_speed = MIN_MOTOR_SPEED
 end
 
-function final(self)
-	-- Add finalization code here
-	-- Learn more: https://defold.com/manuals/script/
-	-- Remove this function if not needed
+local function apply_wheel_motor(joint_id, enable, speed)
+	physics.set_joint_properties("chasis#collisionobject", joint_id, {
+		enable_motor = enable,
+		motor_speed = speed,
+		max_motor_torque = MOTOR_TORQUE,
+		local_axis_a = SUSPENSION_AXIS,
+		frequency = SUSPENSION_FREQUENCY,
+		damping = SUSPENSION_DAMPING
+	})
 end
 
 function update(self, dt)
-	for _, control in pairs(self.wheel_controls) do
-		if control.pressed then
-			control.speed = control.speed + ACCELERATION * dt
-			properties_join.enable_motor = true
-			properties_join.motor_speed = control.direction * control.speed
-			physics.set_joint_properties("chasis#collisionobject", control.joint_id, properties_join)
-		end
+	local direction = 0
+	if self.input_state.maju then
+		direction = -1
+	elseif self.input_state.mundur then
+		direction = 1
+	end
+
+	if direction ~= 0 then
+		-- Naikkan kecepatan bertahap dan kunci di MAX_MOTOR_SPEED
+		self.current_speed = math.min(self.current_speed + ACCELERATION * dt, MAX_MOTOR_SPEED)
+		local target_speed = direction * self.current_speed
+		apply_wheel_motor("front_wheel", true, target_speed)
+		apply_wheel_motor("rear_wheel", true, target_speed)
+	else
+		self.current_speed = MIN_MOTOR_SPEED
+		apply_wheel_motor("front_wheel", false, 0)
+		apply_wheel_motor("rear_wheel", false, 0)
 	end
 
 	for _, pair in ipairs(visual_wheels) do
@@ -79,45 +86,12 @@ function update(self, dt)
 	end
 end
 
-function late_update(self, dt)
-	-- This function is called at the end of update cycle but before render
-	-- Learn more: https://defold.com/manuals/script/
-	-- Remove this function if not needed
-end
-
-function fixed_update(self, dt)
-	-- This function is called if 'Fixed Update Frequency' is enabled in the Engine section of game.project
-	-- Can be coupled with fixed updates of the physics simulation if 'Use Fixed Timestep' is enabled in
-	-- Physics section of game.project
-	-- Add update code here
-	-- Learn more: https://defold.com/manuals/script/
-	-- Remove this function if not needed
-end
-
-function on_message(self, message_id, message, sender)
-	-- Add message-handling code here
-	-- Learn more: https://defold.com/manuals/message-passing/
-	-- Remove this function if not needed
-end
-
 function on_input(self, action_id, action)
-	local control = self.wheel_controls[action_id]
-	if not control then
-		return
+	if action_id == hash("maju") then
+		if action.pressed then self.input_state.maju = true
+		elseif action.released then self.input_state.maju = false end
+	elseif action_id == hash("mundur") then
+		if action.pressed then self.input_state.mundur = true
+		elseif action.released then self.input_state.mundur = false end
 	end
-
-	if action.released then
-		control.pressed = false
-		control.speed = MOTOR_SPEED
-		properties_join.enable_motor = false
-		physics.set_joint_properties("chasis#collisionobject", control.joint_id, properties_join)
-	elseif action.pressed then
-		control.pressed = true
-	end
-end
-
-function on_reload(self)
-	-- Add reload-handling code here
-	-- Learn more: https://defold.com/manuals/hot-reload/
-	-- Remove this function if not needed
 end
