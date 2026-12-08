@@ -4,7 +4,7 @@ collection_instances {
   collection: "/game/car/car.collection"
   position {
     x: 112.0
-    y: 212.0
+    y: 207.0
   }
 }
 scale_along_z: 0
@@ -108,6 +108,7 @@ embedded_instances {
   "group: \\\"default\\\"\\n"
   "mask: \\\"default\\\"\\n"
   "mask: \\\"wheel\\\"\\n"
+  "mask: \\\"chasis\\\"\\n"
   "embedded_collision_shape {\\n"
   "  shapes {\\n"
   "    shape_type: TYPE_SPHERE\\n"

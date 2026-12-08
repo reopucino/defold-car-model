@@ -14,7 +14,7 @@ input_method = HiddenInputField
 
 [physics]
 gravity_y = -100.0
-scale = 0.05
+scale = 0.01
 debug = 1
 
 [html5]

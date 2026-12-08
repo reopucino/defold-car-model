@@ -90,7 +90,7 @@ embedded_instances {
   }
 }
 embedded_instances {
-  id: "wheels-front1"
+  id: "wheels-back"
   data: "components {\n"
   "  id: \"wheel\"\n"
   "  component: \"/assets/models/wheel.model\"\n"

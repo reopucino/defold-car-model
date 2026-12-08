@@ -1,3 +1,19 @@
+key_trigger {
+  input: KEY_LEFT
+  action: "mundur"
+}
+key_trigger {
+  input: KEY_RIGHT
+  action: "maju"
+}
+key_trigger {
+  input: KEY_A
+  action: "mundur"
+}
+key_trigger {
+  input: KEY_D
+  action: "maju"
+}
 mouse_trigger {
   input: MOUSE_BUTTON_1
   action: "touch"
