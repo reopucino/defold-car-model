@@ -1,0 +1,14 @@
+mesh: "/assets/models/car-wheel.glb"
+name: "wheel"
+materials {
+  name: "dark(Clone)"
+  material: "/assets/models/car-wheel.glb/materials/dark(Clone)_0.material"
+}
+materials {
+  name: "metal(Clone)"
+  material: "/assets/models/car-wheel.glb/materials/metal(Clone)_0.material"
+}
+materials {
+  name: "metalLight(Clone)"
+  material: "/assets/models/car-wheel.glb/materials/metalLight(Clone)_0.material"
+}

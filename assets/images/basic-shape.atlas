@@ -1,0 +1,29 @@
+animations {
+  id: "circle"
+  images {
+    image: "/assets/images/batch_path2.png"
+  }
+  playback: PLAYBACK_NONE
+}
+animations {
+  id: "segitiga"
+  images {
+    image: "/assets/images/batch_path5.png"
+  }
+  playback: PLAYBACK_NONE
+}
+animations {
+  id: "kotak"
+  images {
+    image: "/assets/images/batch_rect2.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+}
+animations {
+  id: "persegi_panjang"
+  images {
+    image: "/assets/images/batch_rect1.png"
+  }
+  playback: PLAYBACK_LOOP_FORWARD
+}
+extrude_borders: 2
