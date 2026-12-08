@@ -1,9 +1,11 @@
-local MOTOR_SPEED = 50
+local MOTOR_SPEED = 10
 local MOTOR_TORQUE = 150
 
 local SUSPENSION_FREQUENCY = 3.8
 local SUSPENSION_DAMPING = 0.3
 local SUSPENSION_AXIS = vmath.vector3(0, 1, 0)
+
+local ACCELERATION = 30
 
 -- set_joint_properties resets omitted fields to defaults, so the suspension values are always included
 local properties_join = {
@@ -44,6 +46,11 @@ function init(self)
 		pair.rotation_delta_base = vmath.conj(go.get_rotation(pair.source))
 		pair.initial_rotation = go.get_rotation(pair.target)
 	end
+
+	self.wheel_controls = {
+		[hash("maju")] = { joint_id = "front_wheel", direction = -1, pressed = false, speed = MOTOR_SPEED },
+		[hash("mundur")] = { joint_id = "rear_wheel", direction = 1, pressed = false, speed = MOTOR_SPEED },
+	}
 end
 
 function final(self)
@@ -53,6 +60,15 @@ function final(self)
 end
 
 function update(self, dt)
+	for _, control in pairs(self.wheel_controls) do
+		if control.pressed then
+			control.speed = control.speed + ACCELERATION * dt
+			properties_join.enable_motor = true
+			properties_join.motor_speed = control.direction * control.speed
+			physics.set_joint_properties("chasis#collisionobject", control.joint_id, properties_join)
+		end
+	end
+
 	for _, pair in ipairs(visual_wheels) do
 		local position = go.get_position(pair.source)
 		local target_position = go.get_position(pair.target)
@@ -85,26 +101,18 @@ function on_message(self, message_id, message, sender)
 end
 
 function on_input(self, action_id, action)
-	local joint_id
-	local motor_speed
-	if action_id == hash("maju") then
-		joint_id = "front_wheel"
-		motor_speed = -MOTOR_SPEED
-	elseif action_id == hash("mundur") then
-		joint_id = "rear_wheel"
-		motor_speed = MOTOR_SPEED
-	else
+	local control = self.wheel_controls[action_id]
+	if not control then
 		return
 	end
 
-
-	if action.pressed or action.released then
-		-- local properties = physics.get_joint_properties("chasis#collisionobject", joint_id)
-		local properties = properties_join
-		properties.enable_motor = not action.released
-		properties.motor_speed = motor_speed
-		properties.max_motor_torque = MOTOR_TORQUE
-		physics.set_joint_properties("chasis#collisionobject", joint_id, properties)
+	if action.released then
+		control.pressed = false
+		control.speed = MOTOR_SPEED
+		properties_join.enable_motor = false
+		physics.set_joint_properties("chasis#collisionobject", control.joint_id, properties_join)
+	elseif action.pressed then
+		control.pressed = true
 	end
 end
 
