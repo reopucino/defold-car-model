@@ -6,7 +6,7 @@ materials {
 }
 materials {
   name: "metal(Clone)"
-  material: "/assets/models/car-wheel.glb/materials/metal(Clone)_0.material"
+  material: "/assets/models/car-wheel.glb/materials/dark(Clone)_0.material"
 }
 materials {
   name: "metalLight(Clone)"

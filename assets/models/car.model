@@ -28,3 +28,4 @@ materials {
   name: "metalLight(Clone)"
   material: "/assets/models/car2.glb/materials/metalLight(Clone)_0.material"
 }
+create_go_bones: false

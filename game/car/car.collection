@@ -82,6 +82,7 @@ embedded_instances {
   ""
   position {
     x: 8.25
+    z: 5.0
   }
   scale3 {
     x: 10.0
@@ -126,6 +127,7 @@ embedded_instances {
   ""
   position {
     x: -7.75
+    z: 5.0
   }
   scale3 {
     x: 10.0
@@ -140,4 +142,78 @@ embedded_instances {
   "  component: \"/game/car/car_controller.script\"\n"
   "}\n"
   ""
+}
+embedded_instances {
+  id: "wheels-front1"
+  data: "components {\n"
+  "  id: \"wheel\"\n"
+  "  component: \"/assets/models/wheel.model\"\n"
+  "  rotation {\n"
+  "    y: -0.70710677\n"
+  "    w: 0.70710677\n"
+  "  }\n"
+  "}\n"
+  ""
+  position {
+    x: 8.25
+    z: -6.0
+  }
+  rotation {
+    y: -1.0
+    w: 6.123234E-17
+  }
+  scale3 {
+    x: 10.0
+    y: 10.0
+    z: 10.0
+  }
+}
+embedded_instances {
+  id: "wheels-back1"
+  data: "components {\n"
+  "  id: \"wheel\"\n"
+  "  component: \"/assets/models/wheel.model\"\n"
+  "  rotation {\n"
+  "    y: -0.70710677\n"
+  "    w: 0.70710677\n"
+  "  }\n"
+  "}\n"
+  "embedded_components {\n"
+  "  id: \"collisionobject\"\n"
+  "  type: \"collisionobject\"\n"
+  "  data: \"type: COLLISION_OBJECT_TYPE_DYNAMIC\\n"
+  "mass: 1.0\\n"
+  "friction: 0.1\\n"
+  "restitution: 0.5\\n"
+  "group: \\\"wheel\\\"\\n"
+  "mask: \\\"default\\\"\\n"
+  "embedded_collision_shape {\\n"
+  "  shapes {\\n"
+  "    shape_type: TYPE_SPHERE\\n"
+  "    position {\\n"
+  "    }\\n"
+  "    rotation {\\n"
+  "    }\\n"
+  "    index: 0\\n"
+  "    count: 1\\n"
+  "    id: \\\"c0\\\"\\n"
+  "  }\\n"
+  "  data: 0.3\\n"
+  "}\\n"
+  "\"\n"
+  "}\n"
+  ""
+  position {
+    x: -7.75
+    z: -5.0
+  }
+  rotation {
+    y: -1.0
+    w: 6.123234E-17
+  }
+  scale3 {
+    x: 10.0
+    y: 10.0
+    z: 10.0
+  }
 }
