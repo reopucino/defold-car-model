@@ -17,10 +17,21 @@ local function connect_wheel(wheel, joint_id)
 		wheel .. "#collisionobject", vmath.vector3())
 end
 
+local visual_wheels = {
+	{ source = "wheels-front", target = "wheels-front1" },
+	{ source = "wheels-back", target = "wheels-back1" },
+}
+
 function init(self)
 	msg.post(".", "acquire_input_focus")
 	connect_wheel("wheels-front", "front_wheel")
 	connect_wheel("wheels-back", "rear_wheel")
+
+	-- Apply the physics wheel's rotation change in world space on top of the visual wheel's own initial orientation
+	for _, pair in ipairs(visual_wheels) do
+		pair.rotation_delta_base = vmath.conj(go.get_rotation(pair.source))
+		pair.initial_rotation = go.get_rotation(pair.target)
+	end
 end
 
 function final(self)
@@ -30,9 +41,14 @@ function final(self)
 end
 
 function update(self, dt)
-	-- Add update code here
-	-- Learn more: https://defold.com/manuals/script/
-	-- Remove this function if not needed
+	for _, pair in ipairs(visual_wheels) do
+		local position = go.get_position(pair.source)
+		local target_position = go.get_position(pair.target)
+		target_position.x = position.x
+		target_position.y = position.y
+		go.set_position(target_position, pair.target)
+		go.set_rotation(go.get_rotation(pair.source) * pair.rotation_delta_base * pair.initial_rotation, pair.target)
+	end
 end
 
 function late_update(self, dt)
